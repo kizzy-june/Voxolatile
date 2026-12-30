@@ -32,13 +32,15 @@ dependencies {
     implementation("com.fasterxml.jackson.core:jackson-databind:2.23.1")
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-    implementation("com.discord4j:discord4j-core:3.3.4")
+    implementation("com.discord4j:discord4j-core:3.3.4") {
+        exclude(group = "moe.kyokobot.libdave", module = "natives-linux-x86")
+        exclude(group = "moe.kyokobot.libdave", module = "natives-linux-aarch64")
+        exclude(group = "moe.kyokobot.libdave", module = "natives-linux-arm")
+    }
     implementation("dev.arbjerg:lavaplayer:2.2.7")
     implementation("org.slf4j:slf4j-nop:2.0.20")
     runtimeOnly("moe.kyokobot.libdave:impl-jni:0.2.1")
     runtimeOnly("moe.kyokobot.libdave:natives-linux-x86-64:0.2.1")
-    runtimeOnly("moe.kyokobot.libdave:natives-win-x86-64:0.2.1")
-    implementation("dev.arbjerg:lavadsp:0.7.8")
     implementation("commons-codec:commons-codec:1.23.0")
     implementation("commons-io:commons-io:2.22.0")
     implementation("org.apache.commons:commons-lang3:3.22.0")
@@ -59,5 +61,5 @@ tasks.register<JavaExec>("runBot") {
 }
 
 kotlin {
-    jvmToolchain(26)
+    jvmToolchain(27)
 }

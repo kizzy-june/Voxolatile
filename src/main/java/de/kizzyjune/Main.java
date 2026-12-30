@@ -160,7 +160,8 @@ public final class Main {
                 new SetPropCommand(),
                 new SetPaintUserIdCommand(),
                 new AfkCommand(),
-                new StatusCommand()
+                new StatusCommand(),
+                new MakeUuidCommand()
         );
 
         for (final SlashCommand cmd : commands) {
@@ -190,6 +191,13 @@ public final class Main {
                 .name("paint")
                 .description("very secret...")
                 .addAllIntegrationTypes(integrationTypes)
+                .addAllContexts(contexts)
+                .build();
+
+        final ApplicationCommandRequest genuuid = ApplicationCommandRequest.builder()
+                .name("genuuid")
+                .description("Generates UUID")
+                .addAllContexts(integrationTypes)
                 .addAllContexts(contexts)
                 .build();
 
@@ -489,7 +497,7 @@ public final class Main {
         ConsoleLogger.log("Sending commands to Discord API...");
 
         gateway.getRestClient().getApplicationService()
-                .bulkOverwriteGlobalApplicationCommand(gateway.getSelfId().asLong(), Arrays.asList(paint, devsetpaintuserid, afk ,devsetprop, test, reloadlists, getallprops, random, ai, setpaintreactionemoji, setkizzyreactionemojis, changetextcase, togglepaintreactions, info, randomiseTextCommand, reverseTextCommand, shutdownCommand, joinVCCommand, leaveVCCommand, playFileCommand, pauseCommand, resumeCommand, skipCommand, stopCommand, volumeCmd, statusCommand))
+                .bulkOverwriteGlobalApplicationCommand(gateway.getSelfId().asLong(), Arrays.asList(paint, devsetpaintuserid, genuuid, afk ,devsetprop, test, reloadlists, getallprops, random, ai, setpaintreactionemoji, setkizzyreactionemojis, changetextcase, togglepaintreactions, info, randomiseTextCommand, reverseTextCommand, shutdownCommand, joinVCCommand, leaveVCCommand, playFileCommand, pauseCommand, resumeCommand, skipCommand, stopCommand, volumeCmd, statusCommand))
                 .subscribe(
                         _ -> {
                         },
