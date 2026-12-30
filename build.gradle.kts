@@ -42,6 +42,7 @@ dependencies {
     implementation("commons-codec:commons-codec:1.23.0")
     implementation("commons-io:commons-io:2.22.0")
     implementation("org.apache.commons:commons-lang3:3.22.0")
+    implementation("com.github.BinaryWriter:discord-webhooks:1.0")
     testImplementation(kotlin("test"))
 }
 
