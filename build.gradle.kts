@@ -29,6 +29,7 @@ repositories {
 
 dependencies {
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
+    implementation(platform("io.projectreactor:reactor-bom:2025.0.10"))
     implementation("com.fasterxml.jackson.core:jackson-databind:2.23.1")
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
@@ -46,6 +47,27 @@ dependencies {
     implementation("org.apache.commons:commons-lang3:3.22.0")
     implementation("com.github.BinaryWriter:discord-webhooks:1.0")
     testImplementation(kotlin("test"))
+
+    constraints {
+        implementation("org.jsoup:jsoup:1.24.1") {
+            because("Fixes CVE-2026-75140 and CVE-2026-71497 in Lavaplayer's transitive jsoup 1.16.1")
+        }
+        implementation("org.json:json:20261213") {
+            because("Fixes CVE-2026-59171 in Lavaplayer's transitive org.json 20240303")
+        }
+        implementation("org.mozilla:rhino:1.7.15.1") {
+            because("Fixes CVE-2025-66453 in Lavaplayer's transitive Rhino 1.7.14")
+        }
+        implementation("org.mozilla:rhino-engine:1.7.15.1") {
+            because("Matches patched Rhino 1.7.15.1")
+        }
+        implementation("com.squareup.okhttp3:okhttp:4.12.1") {
+            because("Updates discord-webhooks' transitive OkHttp 4.9.3 and Okio 2.8.0")
+        }
+        implementation("com.squareup.okio:okio:3.19.0") {
+            because("Fixes CVE-2023-3635 in discord-webhooks' transitive Okio 2.8.0")
+        }
+    }
 }
 
 tasks.withType<JavaExec> {

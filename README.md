@@ -173,6 +173,20 @@ java -jar build/libs/Voxolatile.jar
 - **Strict `.env` line ordering** — `.env` entries are read by fixed line index rather than key name.
 - **Read-only filesystem limitations** — When running on a read-only filesystem, `/play-file`, AFK persistence, and saving properties/logs are disabled.
 
+### Dependency Vulnerabilities
+
+**These vulnerabilities are patched in this build and are not present in the resolved classpath or packaged `Voxolatile.jar`.**
+
+However, automated scanners (or an IDE before a Gradle reload) may still display warnings on `discord4j-core:3.3.4`, `lavaplayer:2.2.7`, or `com.github.BinaryWriter:discord-webhooks:1.0`. This happens because those libraries still declare older transitive versions in their own published POM metadata, and some scanners inspect upstream POMs rather than Gradle's final resolved dependency graph.
+
+`build.gradle.kts` overrides every affected transitive dependency at resolution time using `io.projectreactor:reactor-bom:2025.0.10` and Gradle `constraints`:
+
+- **Discord4J `3.3.4`** (`reactor-bom:2025.0.8` → `io.netty:*:4.2.19.Final`): Overridden to **Reactor BOM `2025.0.10`** (`reactor-netty:1.3.10`, `reactor-core:3.8.10`, and **`io.netty:*:4.2.22.Final`**), patching Netty CVEs from `4.2.20.Final`–`4.2.22.Final` (including `CVE-2026-147409`, `CVE-2026-147413`, `CVE-2026-147415`–`147420`, `CVE-2026-147422`–`147424`, and `CVE-2026-147429`).
+- **Lavaplayer `2.2.7`**: Overridden from `org.jsoup:jsoup:1.16.1` → **`1.24.1`** (`CVE-2026-75140`, `CVE-2026-71497`), `org.json:json:20240303` → **`20261213`** (`CVE-2026-59171`), and `org.mozilla:rhino` / `rhino-engine:1.7.14` → **`1.7.15.1`** (`CVE-2025-66453`).
+- **`discord-webhooks:1.0`**: Overridden from `okhttp:4.9.3` / `okio:2.8.0` → **`okhttp:4.12.1`** and **`okio:3.19.0`** (`CVE-2023-3635`).
+
+If you copy these dependencies into another project without the `reactor-bom` and `constraints` block from `build.gradle.kts`, you would re-introduce the unpatched transitive versions.
+
 ## Project Structure
 
 ```text
