@@ -41,6 +41,7 @@ import gb.paintdev.Claude;
 import gb.paintdev.Google;
 import reactor.core.publisher.Mono;
 
+import java.io.IOException;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 
@@ -49,6 +50,8 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+
+import gb.paintdev.Util;
 
 public final class Main {
     public static final String startUpTimeDate;
@@ -98,7 +101,7 @@ public final class Main {
         startUpTimeDate = currentDateTime(true);
     }
 
-    static void main() throws InterruptedException {
+    static void main() throws InterruptedException, IOException {
         ConsoleLogger.infoNoLog("ipv6 bad >:(");
         System.setProperty("java.net.preferIPv4Stack", "true");
 
