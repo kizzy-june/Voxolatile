@@ -17,6 +17,7 @@ class Util {
             }
             webhook.send(errorWebhookUrl)
             // This will need a custom ConsoleLogger implementation else it sends it to the normal private webhook as well
+            // Also please stop putting swear words into, like, error loggers and stuff
         }
 
         private var hasReadErrorWebhook = false
