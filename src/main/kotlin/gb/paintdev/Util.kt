@@ -16,7 +16,7 @@ class Util {
                 this.content = content
             }
             webhook.send(errorWebhookUrl)
-            ConsoleLogger.err("Error which has been sent to error webhook bitch: $content")
+            // This will need a custom ConsoleLogger implementation else it sends it to the normal private webhook as well
         }
 
         private var hasReadErrorWebhook = false
